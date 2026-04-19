@@ -1,0 +1,1798 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>Academia Privada</title>
+  <style>
+    :root {
+      --bg: #eef5f6;
+      --panel: rgba(255, 255, 255, 0.92);
+      --panel-soft: #f8fbfc;
+      --text: #12303a;
+      --muted: #60747d;
+      --line: #d8e6e7;
+      --brand: #0f766e;
+      --brand-deep: #134e4a;
+      --accent: #ca8a04;
+      --good: #166534;
+      --bad: #b91c1c;
+      --shadow: 0 22px 48px rgba(15, 23, 42, 0.12);
+      --radius: 24px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(15, 118, 110, 0.12), transparent 28%),
+        radial-gradient(circle at right, rgba(202, 138, 4, 0.10), transparent 20%),
+        linear-gradient(180deg, #f8fbfd 0%, var(--bg) 100%);
+    }
+
+    .page {
+      width: min(1380px, calc(100% - 24px));
+      margin: 16px auto 32px;
+    }
+
+    .hero, .panel, .stat, .share-card {
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 18px;
+      padding: 28px;
+      color: #fff;
+      background: linear-gradient(135deg, var(--brand) 0%, var(--brand-deep) 58%, #0f172a 100%);
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      font-size: 12px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      opacity: 0.78;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 4vw, 3.3rem);
+      line-height: 1.02;
+    }
+
+    .hero p {
+      margin: 0;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    .hero-stats, .top-stats, .layout, .double, .mini-grid, .form-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .hero-stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .glass {
+      padding: 18px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .glass span, .stat small, .mini small {
+      display: block;
+      color: inherit;
+      opacity: 0.85;
+      font-size: 13px;
+    }
+
+    .glass strong {
+      display: block;
+      font-size: 1.9rem;
+      margin-top: 8px;
+      line-height: 1.08;
+    }
+
+    .top-stats {
+      margin-top: 18px;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .share-card {
+      margin-top: 18px;
+      padding: 18px;
+      background: var(--panel);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      display: grid;
+      gap: 12px;
+    }
+
+    .share-box {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .share-link {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: #f8fbfc;
+      border: 1px solid var(--line);
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+    }
+
+    .mobile-note {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .stat {
+      padding: 20px;
+      background: var(--panel);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+    }
+
+    .stat strong, .mini strong {
+      display: block;
+      margin-top: 8px;
+      font-size: 1.9rem;
+      line-height: 1.05;
+    }
+
+    .layout {
+      margin-top: 20px;
+      grid-template-columns: 400px minmax(0, 1fr);
+      align-items: start;
+    }
+
+    .panel {
+      padding: 22px;
+      background: var(--panel);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+    }
+
+    .panel + .panel {
+      margin-top: 18px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .section-head h2, .section-head h3 {
+      margin: 0;
+      font-size: 1.4rem;
+    }
+
+    .section-head p {
+      width: 100%;
+      margin: 4px 0 0;
+      color: var(--muted);
+    }
+
+    .subtle {
+      color: var(--muted);
+    }
+
+    input, select, textarea, button {
+      font: inherit;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--text);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: rgba(15, 118, 110, 0.5);
+      box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.12);
+    }
+
+    textarea {
+      min-height: 88px;
+      resize: vertical;
+    }
+
+    .form-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .student-form-grid {
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .field-group {
+      display: grid;
+      gap: 8px;
+    }
+
+    .field-group label {
+      font-size: 14px;
+      font-weight: 700;
+      color: #23414a;
+    }
+
+    .field-help {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: -2px;
+    }
+
+    .group-box {
+      display: grid;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 18px;
+      border: 1px solid #dfeaec;
+      background: rgba(255,255,255,0.75);
+    }
+
+    .group-box h4 {
+      margin: 0;
+      font-size: 15px;
+      color: #0f766e;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 14px;
+      padding: 12px 16px;
+      cursor: pointer;
+      font-weight: 700;
+      min-height: 48px;
+    }
+
+    .btn-primary {
+      color: #fff;
+      background: linear-gradient(135deg, var(--brand) 0%, var(--brand-deep) 100%);
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--line);
+    }
+
+    .btn-success {
+      color: #fff;
+      background: linear-gradient(135deg, #15803d 0%, var(--good) 100%);
+    }
+
+    .btn-alert {
+      color: #fff;
+      background: linear-gradient(135deg, #dc2626 0%, var(--bad) 100%);
+    }
+
+    .stack, .list, .entries, .activity {
+      display: grid;
+      gap: 12px;
+    }
+
+    .list {
+      max-height: 650px;
+      overflow: auto;
+      padding-right: 4px;
+    }
+
+    .student-card, .entry, .todo, .mini, .note {
+      border: 1px solid #dfebee;
+      background: var(--panel-soft);
+      border-radius: 18px;
+    }
+
+    .student-card {
+      padding: 16px;
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.94);
+    }
+    .student-card.active {
+      border: 2px solid rgba(15, 118, 110, 0.7);
+      background: linear-gradient(180deg, #effcf8 0%, #ecfeff 100%);
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+
+    .student-card h4 {
+      margin: 0;
+      font-size: 1.08rem;
+    }
+
+    .chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .ok { background: #dcfce7; color: var(--good); }
+    .warn { background: #fef3c7; color: #92400e; }
+    .bad { background: #fee2e2; color: #991b1b; }
+    .info { background: #dbeafe; color: #1d4ed8; }
+
+    .todo {
+      padding: 14px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .double {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .mini-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin: 18px 0;
+    }
+
+    .mini {
+      padding: 14px;
+    }
+
+    .note {
+      padding: 16px;
+    }
+
+    .entry {
+      padding: 14px;
+    }
+
+    .entry p, .note p {
+      margin: 6px 0 0;
+      color: #465965;
+      line-height: 1.45;
+    }
+
+    .entry-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .helper {
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: #f0fdfa;
+      color: #115e59;
+      border: 1px solid #ccfbf1;
+      font-size: 13px;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .hidden { display: none; }
+
+    @media (max-width: 1180px) {
+      .hero, .top-stats, .layout, .double, .mini-grid, .form-grid, .share-box {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .page {
+        width: min(100% - 14px, 100%);
+        margin: 10px auto 24px;
+      }
+
+      .hero, .panel, .stat {
+        padding: 18px;
+        border-radius: 20px;
+      }
+
+      .hero-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .toolbar,
+      .row,
+      .entry-actions {
+        width: 100%;
+      }
+
+      .toolbar .btn,
+      .row .btn,
+      .entry-actions .btn {
+        width: 100%;
+      }
+
+      .student-card,
+      .todo,
+      .entry,
+      .note,
+      .group-box {
+        border-radius: 16px;
+      }
+
+      .share-link {
+        white-space: normal;
+        word-break: break-all;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Academia Privada</p>
+        <h1>Instituo Alberdi Informatica</h1>
+        <p>
+          Todo queda guardado en este navegador. Aqui puedes ver rapido quien debe, cuanto cobraron este mes
+          y que alumno tienes que revisar hoy.
+        </p>
+      </div>
+      <div class="hero-stats" id="heroStats"></div>
+    </section>
+
+    <section class="top-stats" id="topStats"></section>
+
+    <section class="share-card">
+      <div class="section-head" style="margin-bottom:0;">
+        <div>
+          <h3>Abrir en celular o iPad</h3>
+          <p>Copia este enlace, pegalo en tu celular o iPad y abre la pagina desde ahi.</p>
+        </div>
+      </div>
+      <div class="share-box">
+        <div class="share-link" id="shareLinkText">Cargando enlace...</div>
+        <button class="btn btn-primary" id="copyLinkBtn">Copiar link</button>
+      </div>
+      <div class="mobile-note" id="shareHelpText">
+        Si esta abierta como archivo local, usa el archivo abrir-en-celular.bat para compartirla en tu Wi-Fi y abrirla desde tu celular o iPad.
+      </div>
+    </section>
+
+    <section class="layout">
+      <div>
+        <article class="panel">
+          <div class="section-head">
+            <div>
+              <h2>Alumnos</h2>
+              <p>Busca un alumno o entra a ver su informacion.</p>
+            </div>
+            <div class="toolbar">
+              <button class="btn btn-secondary hidden" id="cancelEditBtn">Cancelar edicion</button>
+              <button class="btn btn-primary" id="toggleStudentForm">Nuevo alumno</button>
+            </div>
+          </div>
+
+          <input id="searchInput" type="text" placeholder="Buscar por nombre, referencia, telefono o estado" />
+
+          <div id="studentFormWrap" class="hidden" style="margin-top:16px;">
+            <div class="note stack">
+              <div class="helper">Paso 1: carga los datos del alumno. Paso 2: indica cuanto paga y desde cuando empieza a pagar.</div>
+              <div class="form-grid student-form-grid">
+                <div class="group-box">
+                  <h4>Datos del alumno</h4>
+                  <div class="field-group">
+                    <label for="studentName">Nombre del alumno</label>
+                    <input id="studentName" type="text" placeholder="Ejemplo: Juan Perez" />
+                  </div>
+                  <div class="field-group">
+                    <label for="studentPhone">Telefono o WhatsApp</label>
+                    <input id="studentPhone" type="text" placeholder="Opcional" />
+                    <div class="field-help">Solo si quieres guardar un numero para recordatorios.</div>
+                  </div>
+                  <div class="field-group">
+                    <label for="studentEnrollmentDate">Fecha de registro</label>
+                    <input id="studentEnrollmentDate" type="date" />
+                  </div>
+                  <div class="field-group">
+                    <label for="studentReference">Numero o detalle</label>
+                    <input id="studentReference" type="text" placeholder="Opcional: numero, turno, grupo o aula" />
+                  </div>
+                  <div class="field-group">
+                    <label for="studentStatus">Estado del alumno</label>
+                    <select id="studentStatus">
+                      <option value="activo">Activo</option>
+                      <option value="inactivo">Inactivo</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="group-box">
+                  <h4>Pago del alumno</h4>
+                  <div class="field-group">
+                    <label for="studentPaymentType">Forma de pago</label>
+                    <select id="studentPaymentType">
+                      <option value="mensual">Mensual</option>
+                      <option value="cuotas">Por cuotas</option>
+                    </select>
+                  </div>
+                  <div class="field-group">
+                    <label for="studentMonthlyAmount">Monto a cobrar</label>
+                    <input id="studentMonthlyAmount" type="text" inputmode="numeric" placeholder="Ejemplo: 150.000" />
+                  </div>
+                  <div class="field-group">
+                    <label for="studentFirstDueDate">Fecha del primer cobro</label>
+                    <input id="studentFirstDueDate" type="date" />
+                    <div class="field-help">El sistema usara esta fecha para saber cuando empieza a cobrar.</div>
+                  </div>
+                </div>
+              </div>
+              <div id="installmentsWrap" class="hidden">
+                <div class="field-group">
+                  <label for="studentInstallments">Cantidad total de cuotas</label>
+                  <input id="studentInstallments" type="number" min="1" placeholder="Ejemplo: 6" />
+                </div>
+              </div>
+              <div class="field-group">
+                <label for="studentNotes">Notas</label>
+                <textarea id="studentNotes" placeholder="Opcional: horario, observaciones u otros datos"></textarea>
+              </div>
+              <div class="row">
+                <button class="btn btn-primary" id="saveStudentBtn">Guardar alumno</button>
+                <button class="btn btn-secondary" id="cancelStudentBtn">Cancelar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="list" id="studentList" style="margin-top:16px;"></div>
+        </article>
+
+        <article class="panel">
+          <div class="section-head">
+            <div>
+              <h3>Que hacer hoy</h3>
+              <p>Lista rapida de alumnos que debes revisar o cobrar.</p>
+            </div>
+          </div>
+          <div class="stack" id="todoToday"></div>
+        </article>
+
+        <article class="panel">
+          <div class="section-head">
+            <div>
+              <h3>Todos pagaron</h3>
+              <p>Aqui aparecen los alumnos que ya estan al dia este mes.</p>
+            </div>
+          </div>
+          <div class="stack" id="allPaidList"></div>
+        </article>
+      </div>
+
+      <div class="stack">
+        <article class="panel" id="studentDetailPanel"></article>
+
+        <div class="double">
+          <article class="panel">
+            <div class="section-head">
+              <div>
+                <h3>Guardar pago</h3>
+                <p>Usa este formulario para anotar un pago nuevo o una deuda.</p>
+              </div>
+            </div>
+            <div class="stack">
+              <select id="paymentStudentId"></select>
+              <div class="form-grid">
+                <input id="paymentAmount" type="text" inputmode="numeric" placeholder="Monto en guaranies" />
+                <input id="paymentDueDate" type="date" />
+              </div>
+              <div class="form-grid">
+                <select id="paymentStatus">
+                  <option value="pendiente">Pendiente</option>
+                  <option value="pagado">Pagado</option>
+                  <option value="vencido">Vencido</option>
+                </select>
+                <input id="paymentInstallment" type="number" min="1" placeholder="Numero de cuota si corresponde" />
+              </div>
+              <input id="paymentPaidDate" type="date" />
+              <textarea id="paymentNotes" placeholder="Ejemplo: efectivo, transferencia, pago parcial u observacion"></textarea>
+              <div class="helper">Si ya pagaron, elige “Pagado” y coloca la fecha.</div>
+              <button class="btn btn-primary" id="savePaymentBtn">Guardar movimiento</button>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="section-head">
+              <div>
+                <h3>Marcar asistencia</h3>
+                <p>Marca si el alumno vino o falto.</p>
+              </div>
+            </div>
+            <div class="stack">
+              <input id="attendanceDate" type="date" />
+              <div class="note">
+                <p style="margin:0;">Alumno seleccionado: <strong id="attendanceStudentName">Ninguno</strong></p>
+              </div>
+              <div class="row">
+                <button class="btn btn-primary" id="markPresentBtn">Asistio</button>
+                <button class="btn btn-secondary" id="markAbsentBtn">Falto</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="double">
+        <article class="panel">
+          <div class="section-head">
+            <div>
+                <h3>Pagos del alumno</h3>
+                <p>Aqui ves todos sus pagos y deudas.</p>
+            </div>
+            <div class="toolbar">
+              <input id="paymentMonthFilter" type="month" />
+              <button class="btn btn-secondary" id="exportCsvBtn">Exportar CSV</button>
+            </div>
+          </div>
+          <div class="entries" id="paymentHistory"></div>
+        </article>
+
+          <article class="panel">
+            <div class="section-head">
+              <div>
+                <h3>Asistencia del alumno</h3>
+                <p>Aqui ves sus ultimas asistencias y faltas.</p>
+              </div>
+            </div>
+            <div class="entries" id="attendanceHistory"></div>
+          </article>
+        </div>
+
+        <article class="panel">
+          <div class="section-head">
+            <div>
+              <h3>Actividad reciente</h3>
+              <p>Todo lo importante que se fue registrando.</p>
+            </div>
+          </div>
+          <div class="activity" id="activityList"></div>
+        </article>
+
+        <article class="panel">
+          <div class="section-head">
+            <div>
+              <h3>Zona privada</h3>
+              <p>Usa esto solo si de verdad quieres borrar todo y comenzar desde cero.</p>
+            </div>
+          </div>
+          <div class="row">
+            <button class="btn btn-alert" id="resetAllBtn">Eliminar todo y empezar de 0</button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "academia_privada_html_v2";
+    const qs = (selector) => document.querySelector(selector);
+    const gs = (value) =>
+      new Intl.NumberFormat("es-PY", {
+        style: "currency",
+        currency: "PYG",
+        maximumFractionDigits: 0,
+      }).format(Number(value || 0));
+
+    function todayIso() {
+      return new Date().toISOString().slice(0, 10);
+    }
+
+    function daysAgo(n) {
+      const d = new Date();
+      d.setDate(d.getDate() - n);
+      return d.toISOString().slice(0, 10);
+    }
+
+    function isoDateForMonthOffset(offset, paymentDay = 5) {
+      const d = new Date();
+      d.setMonth(d.getMonth() + offset);
+      const year = d.getFullYear();
+      const month = d.getMonth();
+      const lastDay = new Date(year, month + 1, 0).getDate();
+      const day = Math.min(paymentDay, lastDay);
+      return new Date(year, month, day).toISOString().slice(0, 10);
+    }
+
+    function monthKey(dateOrString) {
+      const d = typeof dateOrString === "string" ? new Date(dateOrString) : dateOrString;
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+    }
+
+    function formatDate(date) {
+      if (!date) return "--";
+      const normalized = date.length === 10 ? `${date}T00:00:00` : date;
+      return new Date(normalized).toLocaleDateString("es-PY");
+    }
+
+    function diffInDays(startDate) {
+      if (!startDate) return 0;
+      return Math.floor((new Date() - new Date(startDate)) / (1000 * 60 * 60 * 24));
+    }
+
+    function diffInMonths(startDate) {
+      if (!startDate) return 0;
+      const start = new Date(startDate);
+      const now = new Date();
+      let months = (now.getFullYear() - start.getFullYear()) * 12 + (now.getMonth() - start.getMonth());
+      if (now.getDate() < start.getDate()) months -= 1;
+      return Math.max(0, months);
+    }
+
+    function isOverdue(dueDate, status) {
+      if (!dueDate || status === "pagado") return false;
+      return new Date(`${dueDate}T23:59:59`) < new Date();
+    }
+
+    function createInitialData() {
+      const firstStudentId = crypto.randomUUID();
+      const secondStudentId = crypto.randomUUID();
+
+      return {
+        students: [
+          {
+            id: firstStudentId,
+            name: "Ana Martinez",
+            phone: "",
+            enrollmentDate: daysAgo(95),
+            reference: "Turno manana",
+            status: "activo",
+            paymentPlan: {
+              type: "mensual",
+              monthlyAmount: 180000,
+              totalInstallments: null,
+              paymentDay: 5,
+              startDate: daysAgo(95),
+            },
+            notes: "Aprende Word y navegacion en internet.",
+            createdAt: new Date().toISOString(),
+          },
+          {
+            id: secondStudentId,
+            name: "Carlos Perez",
+            phone: "0982 555777",
+            enrollmentDate: daysAgo(50),
+            reference: "Grupo B",
+            status: "activo",
+            paymentPlan: {
+              type: "cuotas",
+              monthlyAmount: 240000,
+              totalInstallments: 6,
+              paymentDay: 10,
+              startDate: daysAgo(50),
+            },
+            notes: "Quiere enfocarse en formulas y reportes.",
+            createdAt: new Date().toISOString(),
+          },
+        ],
+        payments: [
+          {
+            id: crypto.randomUUID(),
+            studentId: firstStudentId,
+            amount: 180000,
+            dueDate: isoDateForMonthOffset(0, 5),
+            paidDate: null,
+            status: "pendiente",
+            installmentNumber: null,
+            monthRef: monthKey(new Date()),
+            notes: "Cuota del mes",
+            createdAt: new Date().toISOString(),
+          },
+          {
+            id: crypto.randomUUID(),
+            studentId: secondStudentId,
+            amount: 240000,
+            dueDate: isoDateForMonthOffset(-1, 10),
+            paidDate: null,
+            status: "vencido",
+            installmentNumber: 2,
+            monthRef: monthKey(isoDateForMonthOffset(-1, 10)),
+            notes: "Cuota pendiente",
+            createdAt: new Date().toISOString(),
+          },
+        ],
+        attendance: [
+          {
+            id: crypto.randomUUID(),
+            studentId: firstStudentId,
+            date: daysAgo(1),
+            status: "asistio",
+            notes: "Clase de Word",
+            createdAt: new Date().toISOString(),
+          },
+        ],
+        activityLog: [
+          {
+            id: crypto.randomUUID(),
+            date: new Date().toISOString(),
+            text: "Sistema listo para registrar alumnos, pagos y asistencia",
+          },
+        ],
+      };
+    }
+
+    let state = loadState();
+    let search = "";
+    let selectedStudentId = state.students[0]?.id || null;
+    let editingStudentId = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : createInitialData();
+      } catch {
+        return createInitialData();
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function addLog(text) {
+      state.activityLog.unshift({
+        id: crypto.randomUUID(),
+        date: new Date().toISOString(),
+        text,
+      });
+      state.activityLog = state.activityLog.slice(0, 100);
+    }
+
+    function getStudentPayments(studentId) {
+      return state.payments.filter((payment) => payment.studentId === studentId);
+    }
+
+    function getStudentAttendance(studentId) {
+      return state.attendance
+        .filter((item) => item.studentId === studentId)
+        .sort((a, b) => b.date.localeCompare(a.date));
+    }
+
+    function getStudentsComputed() {
+      return state.students.map((student) => {
+        const payments = getStudentPayments(student.id);
+        const attendance = getStudentAttendance(student.id);
+        const overduePayments = payments.filter((payment) => isOverdue(payment.dueDate, payment.status));
+        const pendingPayments = payments.filter((payment) => payment.status !== "pagado");
+        const debt = pendingPayments.reduce((sum, payment) => sum + Number(payment.amount), 0);
+        const nextDue = pendingPayments.sort((a, b) => a.dueDate.localeCompare(b.dueDate))[0] || null;
+        const lastAttendance = attendance[0]?.date || null;
+
+        return {
+          ...student,
+          paymentStats: {
+            paid: payments.filter((payment) => payment.status === "pagado").length,
+            pending: pendingPayments.length,
+            overdue: overduePayments.length,
+            debt,
+            nextDue,
+          },
+          attendanceStats: {
+            total: attendance.length,
+            present: attendance.filter((item) => item.status === "asistio").length,
+            absent: attendance.filter((item) => item.status === "falto").length,
+          },
+          lastAttendance,
+          inactive: lastAttendance ? diffInDays(lastAttendance) > 21 : diffInDays(student.enrollmentDate) > 21,
+          timeInAcademyMonths: diffInMonths(student.enrollmentDate),
+        };
+      });
+    }
+
+    function getDashboard(students) {
+      const unpaid = state.payments.filter((payment) => payment.status !== "pagado");
+      const overdue = unpaid.filter((payment) => isOverdue(payment.dueDate, payment.status));
+      const paidThisMonth = state.payments
+        .filter((payment) => payment.status === "pagado" && payment.paidDate && monthKey(payment.paidDate) === monthKey(new Date()))
+        .reduce((sum, payment) => sum + Number(payment.amount), 0);
+      const totalDebt = unpaid.reduce((sum, payment) => sum + Number(payment.amount), 0);
+      const dueToday = unpaid.filter((payment) => payment.dueDate === todayIso()).length;
+
+      return {
+        totalStudents: state.students.length,
+        activeStudents: students.filter((student) => student.status === "activo").length,
+        inactiveStudents: students.filter((student) => student.status === "inactivo" || student.inactive).length,
+        pendingPayments: unpaid.length,
+        overduePayments: overdue.length,
+        paidThisMonth,
+        totalDebt,
+        dueToday,
+      };
+    }
+
+    function getFilteredStudents(students) {
+      const q = search.toLowerCase().trim();
+      return students.filter((student) => {
+        if (!q) return true;
+        return [student.name, student.phone, student.reference, student.status].some((field) =>
+          String(field || "").toLowerCase().includes(q)
+        );
+      });
+    }
+
+    function ensureSelectedStudent(students) {
+      if (!students.length) {
+        selectedStudentId = null;
+        return;
+      }
+      if (!students.some((student) => student.id === selectedStudentId)) {
+        selectedStudentId = students[0].id;
+      }
+    }
+
+    function chipClass(kind) {
+      if (kind === "activo" || kind === "pagado") return "ok";
+      if (kind === "vencido" || kind === "inactivo" || kind === "falto") return "bad";
+      if (kind === "asistio") return "info";
+      return "warn";
+    }
+
+    function parseGsInput(value) {
+      return Number(String(value || "").replace(/\D/g, ""));
+    }
+
+    function formatGsInput(value) {
+      const digits = String(value || "").replace(/\D/g, "");
+      if (!digits) return "";
+      return digits.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    }
+
+    function attachGsFormatter(selector) {
+      const input = qs(selector);
+      if (!input) return;
+      input.addEventListener("input", () => {
+        input.value = formatGsInput(input.value);
+      });
+      input.addEventListener("blur", () => {
+        input.value = formatGsInput(input.value);
+      });
+    }
+
+    function findStudent(studentId) {
+      return state.students.find((student) => student.id === studentId) || null;
+    }
+
+    function openWhatsAppReminder(studentId, paymentId = null) {
+      const student = findStudent(studentId);
+      if (!student || !student.phone) {
+        alert("Este alumno no tiene telefono o WhatsApp cargado.");
+        return;
+      }
+
+      const payment = paymentId ? state.payments.find((item) => item.id === paymentId) : null;
+      const debt = getStudentPayments(studentId)
+        .filter((item) => item.status !== "pagado")
+        .reduce((sum, item) => sum + Number(item.amount), 0);
+      const cleanPhone = String(student.phone).replace(/\D/g, "");
+      const message = payment
+        ? `Hola ${student.name}, te recordamos el pago de ${gs(payment.amount)} con vencimiento ${formatDate(payment.dueDate)}. Total pendiente: ${gs(debt)}.`
+        : `Hola ${student.name}, te recordamos tu saldo pendiente en la academia. Total pendiente: ${gs(debt)}.`;
+
+      window.open(`https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`, "_blank");
+    }
+
+    function printReceipt(paymentId) {
+      const payment = state.payments.find((item) => item.id === paymentId);
+      if (!payment) return;
+
+      const student = findStudent(payment.studentId);
+      const receiptWindow = window.open("", "_blank", "width=820,height=700");
+      if (!receiptWindow) {
+        alert("No se pudo abrir la ventana de impresion.");
+        return;
+      }
+
+      receiptWindow.document.write(`
+        <!DOCTYPE html>
+        <html lang="es">
+        <head>
+          <meta charset="UTF-8" />
+          <title>Recibo de Pago</title>
+          <style>
+            body { font-family: Arial, sans-serif; padding: 32px; color: #0f172a; }
+            .box { border: 2px solid #0f766e; border-radius: 18px; padding: 24px; }
+            h1 { margin: 0 0 12px; color: #0f766e; }
+            p { margin: 10px 0; font-size: 16px; }
+            .total { margin-top: 18px; font-size: 24px; font-weight: bold; color: #166534; }
+            .muted { color: #475569; }
+          </style>
+        </head>
+        <body>
+          <div class="box">
+            <h1>Recibo de Pago</h1>
+            <p><strong>Alumno:</strong> ${student ? student.name : "Alumno"}</p>
+            <p><strong>Referencia:</strong> ${student?.reference || "--"}</p>
+            <p><strong>Fecha de vencimiento:</strong> ${formatDate(payment.dueDate)}</p>
+            <p><strong>Fecha de cobro:</strong> ${formatDate(payment.paidDate || todayIso())}</p>
+            <p><strong>Concepto:</strong> ${payment.notes || "Pago de academia"}</p>
+            <p><strong>Estado:</strong> ${payment.status}</p>
+            <p class="total">Importe: ${gs(payment.amount)}</p>
+            <p class="muted">Emitido el ${new Date().toLocaleString("es-PY")}</p>
+          </div>
+        </body>
+        </html>
+      `);
+      receiptWindow.document.close();
+      receiptWindow.focus();
+      receiptWindow.print();
+    }
+
+    function exportPaymentsCsv() {
+      const monthFilter = qs("#paymentMonthFilter")?.value || "";
+      const rows = [["Alumno", "Telefono", "Referencia", "Monto", "Vencimiento", "Cobrado", "Estado", "Cuota", "Notas"]];
+      state.payments
+        .slice()
+        .filter((payment) => !monthFilter || monthKey(payment.dueDate) === monthFilter || monthKey(payment.paidDate || payment.dueDate) === monthFilter)
+        .sort((a, b) => b.dueDate.localeCompare(a.dueDate))
+        .forEach((payment) => {
+          const student = findStudent(payment.studentId);
+          rows.push([
+            student?.name || "Alumno",
+            student?.phone || "",
+            student?.reference || "",
+            Number(payment.amount || 0),
+            payment.dueDate || "",
+            payment.paidDate || "",
+            payment.status || "",
+            payment.installmentNumber || "",
+            (payment.notes || "").replace(/\r?\n/g, " "),
+          ]);
+        });
+
+      const csv = rows
+        .map((row) => row.map((value) => `"${String(value).replace(/"/g, '""')}"`).join(","))
+        .join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = `academia_pagos_${todayIso()}.csv`;
+      link.click();
+      URL.revokeObjectURL(link.href);
+    }
+
+    function updateSharePanel() {
+      const currentUrl = window.location.href;
+      const shareLinkText = qs("#shareLinkText");
+      const shareHelpText = qs("#shareHelpText");
+      if (shareLinkText) shareLinkText.textContent = currentUrl;
+
+      if (!shareHelpText) return;
+
+      if (window.location.protocol === "file:") {
+        shareHelpText.textContent = "Esta pagina esta abierta como archivo local. Para usarla en tu celular o iPad, cierra esta pagina y abre el archivo abrir-en-celular.bat. Se mostrara un link para copiar y pegar en tu celular.";
+        return;
+      }
+
+      shareHelpText.textContent = "Copia este link, pegalo en tu celular o iPad y abrelo. Si ambos dispositivos estan en la misma red o la pagina ya esta publicada, funcionara sin problema.";
+    }
+
+    async function copyCurrentLink() {
+      const currentUrl = window.location.href;
+      try {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(currentUrl);
+        } else {
+          const temp = document.createElement("textarea");
+          temp.value = currentUrl;
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand("copy");
+          document.body.removeChild(temp);
+        }
+        alert("Link copiado. Ahora puedes pegarlo en tu celular o iPad.");
+      } catch (error) {
+        alert("No se pudo copiar el link automaticamente. Copialo manualmente desde la caja.");
+      }
+    }
+
+    function fillStudentForm(studentId) {
+      const student = findStudent(studentId);
+      if (!student) return;
+      editingStudentId = student.id;
+      qs("#studentName").value = student.name || "";
+      qs("#studentPhone").value = student.phone || "";
+      qs("#studentEnrollmentDate").value = student.enrollmentDate || todayIso();
+      qs("#studentReference").value = student.reference || "";
+      qs("#studentStatus").value = student.status || "activo";
+      qs("#studentPaymentType").value = student.paymentPlan?.type || "mensual";
+      qs("#studentMonthlyAmount").value = formatGsInput(student.paymentPlan?.monthlyAmount || "");
+      qs("#studentFirstDueDate").value = student.paymentPlan?.startDate || todayIso();
+      qs("#studentInstallments").value = student.paymentPlan?.totalInstallments || "";
+      qs("#studentNotes").value = student.notes || "";
+      qs("#installmentsWrap").classList.toggle("hidden", qs("#studentPaymentType").value !== "cuotas");
+      qs("#studentFormWrap").classList.remove("hidden");
+      qs("#toggleStudentForm").textContent = "Cerrar formulario";
+      qs("#saveStudentBtn").textContent = "Guardar cambios";
+      qs("#cancelEditBtn").classList.remove("hidden");
+    }
+
+    function deleteStudent(studentId) {
+      const student = findStudent(studentId);
+      if (!student) return;
+      const confirmed = window.confirm(`Se eliminara el alumno ${student.name} y todos sus pagos y asistencias. Deseas continuar?`);
+      if (!confirmed) return;
+      state.students = state.students.filter((item) => item.id !== studentId);
+      state.payments = state.payments.filter((item) => item.studentId !== studentId);
+      state.attendance = state.attendance.filter((item) => item.studentId !== studentId);
+      if (editingStudentId === studentId) editingStudentId = null;
+      if (selectedStudentId === studentId) selectedStudentId = state.students[0]?.id || null;
+      addLog(`Alumno eliminado: ${student.name}`);
+      resetStudentForm();
+      render();
+    }
+
+    function deletePayment(paymentId) {
+      const payment = state.payments.find((item) => item.id === paymentId);
+      if (!payment) return;
+      const student = findStudent(payment.studentId);
+      const confirmed = window.confirm(`Se eliminara este pago de ${gs(payment.amount)}. Deseas continuar?`);
+      if (!confirmed) return;
+      state.payments = state.payments.filter((item) => item.id !== paymentId);
+      addLog(`Pago eliminado de ${student ? student.name : "alumno"}`);
+      render();
+    }
+
+    function quickChargeStudent(studentId) {
+      const student = findStudent(studentId);
+      if (!student) return;
+      const computed = getStudentsComputed().find((item) => item.id === studentId);
+      const nextDue = computed?.paymentStats?.nextDue;
+      qs("#paymentStudentId").value = studentId;
+      qs("#paymentAmount").value = formatGsInput(nextDue?.amount || student.paymentPlan?.monthlyAmount || "");
+      qs("#paymentDueDate").value = nextDue?.dueDate || todayIso();
+      qs("#paymentStatus").value = "pagado";
+      qs("#paymentPaidDate").value = todayIso();
+      qs("#paymentInstallment").value = nextDue?.installmentNumber || "";
+      qs("#paymentNotes").value = nextDue?.notes || "Cobro rapido";
+      addLog(`Cobro rapido preparado para ${student.name}`);
+      window.scrollTo({ top: document.body.scrollHeight * 0.35, behavior: "smooth" });
+    }
+
+    function createNextPayment(studentId) {
+      const student = findStudent(studentId);
+      if (!student) return;
+      const existing = getStudentPayments(studentId);
+      const latestPayment = existing.slice().sort((a, b) => b.dueDate.localeCompare(a.dueDate))[0];
+      const baseDate = latestPayment?.dueDate || student.paymentPlan.startDate || todayIso();
+      const nextDate = new Date(`${baseDate}T00:00:00`);
+      nextDate.setMonth(nextDate.getMonth() + 1);
+      const year = nextDate.getFullYear();
+      const month = nextDate.getMonth();
+      const lastDay = new Date(year, month + 1, 0).getDate();
+      const dueDate = new Date(year, month, Math.min(student.paymentPlan.paymentDay, lastDay)).toISOString().slice(0, 10);
+      const monthRefValue = monthKey(dueDate);
+
+      if (existing.some((payment) => payment.monthRef === monthRefValue)) {
+        alert("Ese proximo cobro ya existe.");
+        return;
+      }
+
+      state.payments.push({
+        id: crypto.randomUUID(),
+        studentId,
+        amount: Number(student.paymentPlan.monthlyAmount),
+        dueDate,
+        paidDate: null,
+        status: "pendiente",
+        installmentNumber: student.paymentPlan.type === "cuotas" ? existing.length + 1 : null,
+        monthRef: monthRefValue,
+        notes: "Proximo cobro generado",
+        createdAt: new Date().toISOString(),
+      });
+      addLog(`Se creo el proximo cobro para ${student.name}`);
+      render();
+    }
+
+    function chargeNextPayment(studentId) {
+      const student = findStudent(studentId);
+      if (!student) return;
+      const nextPayment = getStudentPayments(studentId)
+        .filter((payment) => payment.status !== "pagado")
+        .sort((a, b) => a.dueDate.localeCompare(b.dueDate))[0];
+
+      if (!nextPayment) {
+        alert("Este alumno no tiene cobros pendientes.");
+        return;
+      }
+
+      nextPayment.status = "pagado";
+      nextPayment.paidDate = todayIso();
+      addLog(`Cobro registrado automaticamente para ${student.name}`);
+      render();
+    }
+
+    function resetAllData() {
+      const confirmed = window.confirm("Seguro que quieres eliminar todo el historial y todos los alumnos? Esta accion no se puede deshacer.");
+      if (!confirmed) return;
+
+      const password = window.prompt("Escribe la contrasena para continuar:");
+      if (password === null) return;
+
+      if (password !== "7777") {
+        alert("Contrasena incorrecta.");
+        return;
+      }
+
+      state = {
+        students: [],
+        payments: [],
+        attendance: [],
+        activityLog: [
+          {
+            id: crypto.randomUUID(),
+            date: new Date().toISOString(),
+            text: "Sistema reiniciado desde cero",
+          },
+        ],
+      };
+      search = "";
+      selectedStudentId = null;
+      editingStudentId = null;
+      resetStudentForm();
+      qs("#studentFormWrap").classList.add("hidden");
+      qs("#toggleStudentForm").textContent = "Nuevo alumno";
+      alert("Se elimino todo correctamente.");
+      render();
+    }
+
+    function render() {
+      saveState();
+
+      const students = getStudentsComputed();
+      const filteredStudents = getFilteredStudents(students);
+      ensureSelectedStudent(filteredStudents);
+      const selectedStudent = students.find((student) => student.id === selectedStudentId) || null;
+      const dashboard = getDashboard(students);
+      const unpaid = state.payments.filter((payment) => payment.status !== "pagado");
+      const overduePayments = unpaid.filter((payment) => isOverdue(payment.dueDate, payment.status)).sort((a, b) => a.dueDate.localeCompare(b.dueDate));
+      const dueTodayPayments = unpaid.filter((payment) => payment.dueDate === todayIso());
+      const paidToday = state.payments
+        .filter((payment) => payment.status === "pagado" && payment.paidDate === todayIso())
+        .reduce((sum, payment) => sum + Number(payment.amount), 0);
+      const monthFilter = qs("#paymentMonthFilter")?.value || "";
+      const currentMonthRef = monthKey(new Date());
+      const allPaidStudents = students.filter((student) => {
+        const monthPayments = getStudentPayments(student.id).filter((payment) => payment.monthRef === currentMonthRef);
+        if (!monthPayments.length) return false;
+        return monthPayments.every((payment) => payment.status === "pagado");
+      });
+
+      qs("#heroStats").innerHTML = [
+        { label: "Cobrado este mes", value: gs(dashboard.paidThisMonth) },
+        { label: "Pendiente total", value: gs(dashboard.totalDebt) },
+        { label: "Vencidos", value: dashboard.overduePayments },
+        { label: "Vencen hoy", value: dashboard.dueToday },
+      ]
+        .map((item) => `<div class="glass"><span>${item.label}</span><strong>${item.value}</strong></div>`)
+        .join("");
+
+      qs("#topStats").innerHTML = [
+        { label: "Total alumnos", value: dashboard.totalStudents },
+        { label: "Cobrado hoy", value: gs(paidToday) },
+        { label: "Activos", value: dashboard.activeStudents },
+        { label: "Con seguimiento atrasado", value: dashboard.inactiveStudents },
+        { label: monthFilter ? `Pagos de ${monthFilter}` : "Pagos pendientes", value: monthFilter ? state.payments.filter((payment) => monthKey(payment.dueDate) === monthFilter || monthKey(payment.paidDate || payment.dueDate) === monthFilter).length : dashboard.pendingPayments },
+        { label: "Monto por cobrar", value: gs(dashboard.totalDebt) },
+      ]
+        .map((item) => `<article class="stat"><small>${item.label}</small><strong>${item.value}</strong></article>`)
+        .join("");
+
+      qs("#studentList").innerHTML = filteredStudents.length
+        ? filteredStudents
+            .map((student) => {
+              const nextDueText = student.paymentStats.nextDue ? formatDate(student.paymentStats.nextDue.dueDate) : "--";
+              return `
+                <article class="student-card ${student.id === selectedStudentId ? "active" : ""}" data-student="${student.id}">
+                  <div class="row">
+                    <div>
+                      <h4>${student.name}</h4>
+                      <div class="subtle">${student.reference || "Sin referencia"}</div>
+                      <div class="subtle">${student.phone || "Sin telefono"}</div>
+                    </div>
+                    <span class="chip ${chipClass(student.status)}">${student.status}</span>
+                  </div>
+                  <div class="chips">
+                    <span class="chip ${student.paymentStats.overdue ? "bad" : "warn"}">${student.paymentStats.overdue ? `${student.paymentStats.overdue} vencido(s)` : `${student.paymentStats.pending} pendiente(s)`}</span>
+                    <span class="chip warn">Debe ${gs(student.paymentStats.debt)}</span>
+                    <span class="chip ${student.inactive ? "bad" : "ok"}">${student.inactive ? "sin seguimiento" : "al dia"}</span>
+                  </div>
+                  <div class="row" style="margin-top:12px;">
+                    <p class="subtle" style="margin:0;">Proximo cobro: <strong>${nextDueText}</strong></p>
+                    ${student.paymentStats.nextDue ? `<button class="btn btn-success" data-charge-next="${student.id}">Cobrar</button>` : `<span class="chip ok">Sin deuda</span>`}
+                  </div>
+                </article>
+              `;
+            })
+            .join("")
+        : `<div class="note"><p style="margin:0;">No hay alumnos que coincidan con la busqueda.</p></div>`;
+
+      qs("#todoToday").innerHTML = [...overduePayments, ...dueTodayPayments.filter((item) => !overduePayments.some((other) => other.id === item.id))]
+        .slice(0, 8)
+        .map((payment) => {
+          const student = state.students.find((item) => item.id === payment.studentId);
+          const label = isOverdue(payment.dueDate, payment.status) ? "Vencido" : "Vence hoy";
+          const buttonClass = isOverdue(payment.dueDate, payment.status) ? "btn-alert" : "btn-success";
+          return `
+            <div class="todo">
+              <div>
+                <strong>${student ? student.name : "Alumno"}</strong>
+                <p class="subtle" style="margin:6px 0 0;">${label}: ${formatDate(payment.dueDate)} | ${gs(payment.amount)}</p>
+              </div>
+              <button class="btn ${buttonClass}" data-paid="${payment.id}">Marcar cobrado</button>
+            </div>
+          `;
+        })
+        .join("") || `<div class="note"><p style="margin:0;">Hoy no hay cobros urgentes. Muy buen ritmo.</p></div>`;
+
+      qs("#allPaidList").innerHTML = allPaidStudents.length
+        ? allPaidStudents
+            .map((student) => `
+              <div class="todo">
+                <div>
+                  <strong>${student.name}</strong>
+                  <p class="subtle" style="margin:6px 0 0;">Este mes ya no tiene pagos pendientes.</p>
+                </div>
+                <span class="chip ok">Pagado</span>
+              </div>
+            `)
+            .join("")
+        : `<div class="note"><p style="margin:0;">Todavia faltan alumnos por pagar este mes.</p></div>`;
+
+      qs("#paymentStudentId").innerHTML = `
+        <option value="">Selecciona un alumno</option>
+        ${state.students
+          .map((student) => `<option value="${student.id}" ${student.id === selectedStudentId ? "selected" : ""}>${student.name}</option>`)
+          .join("")}
+      `;
+
+      qs("#attendanceStudentName").textContent = selectedStudent ? selectedStudent.name : "Ninguno";
+
+      if (!selectedStudent) {
+        qs("#studentDetailPanel").innerHTML = `
+          <div class="section-head">
+            <div>
+              <h2>Detalle del alumno</h2>
+              <p>Selecciona un alumno para ver pagos, deuda, asistencia y notas.</p>
+            </div>
+          </div>
+        `;
+        qs("#paymentHistory").innerHTML = `<div class="note"><p style="margin:0;">Sin pagos para mostrar.</p></div>`;
+        qs("#attendanceHistory").innerHTML = `<div class="note"><p style="margin:0;">Sin asistencia para mostrar.</p></div>`;
+      } else {
+        qs("#studentDetailPanel").innerHTML = `
+          <div class="section-head">
+            <div>
+              <div class="chips" style="margin:0 0 10px;">
+                <span class="chip ${chipClass(selectedStudent.status)}">${selectedStudent.status}</span>
+                <span class="chip ${selectedStudent.inactive ? "bad" : "ok"}">${selectedStudent.inactive ? "seguimiento atrasado" : "seguimiento normal"}</span>
+              </div>
+              <h2 style="margin:0;">${selectedStudent.name}</h2>
+              <p>${selectedStudent.reference || "Sin referencia"} | ${selectedStudent.phone || "Sin telefono"}</p>
+            </div>
+            <button class="btn ${selectedStudent.status === "activo" ? "btn-secondary" : "btn-primary"}" data-toggle="${selectedStudent.id}">
+              ${selectedStudent.status === "activo" ? "Pasar a inactivo" : "Reactivar alumno"}
+            </button>
+          </div>
+
+          <div class="row" style="margin-bottom: 16px;">
+            <button class="btn btn-secondary" data-whatsapp-student="${selectedStudent.id}">Recordar por WhatsApp</button>
+            <button class="btn btn-primary" data-quick-charge="${selectedStudent.id}">Cobrar ahora</button>
+            <button class="btn btn-secondary" data-create-next-payment="${selectedStudent.id}">Crear proximo cobro</button>
+            <button class="btn btn-secondary" data-edit-student="${selectedStudent.id}">Editar</button>
+            <button class="btn btn-alert" data-delete-student="${selectedStudent.id}">Eliminar</button>
+          </div>
+
+          <div class="mini-grid">
+            <div class="mini"><small>Debe en total</small><strong>${gs(selectedStudent.paymentStats.debt)}</strong></div>
+            <div class="mini"><small>Pagos hechos</small><strong>${selectedStudent.paymentStats.paid}</strong></div>
+            <div class="mini"><small>Pagos pendientes</small><strong>${selectedStudent.paymentStats.pending}</strong></div>
+            <div class="mini"><small>Tiempo en academia</small><strong>${selectedStudent.timeInAcademyMonths} mes(es)</strong></div>
+          </div>
+
+          <div class="double">
+            <div class="note">
+              <p style="margin:0 0 8px;"><strong>Plan de pago</strong></p>
+              <p>Tipo: <strong>${selectedStudent.paymentPlan.type === "mensual" ? "Mensual" : "Por cuotas"}</strong></p>
+              <p>Monto habitual: <strong>${gs(selectedStudent.paymentPlan.monthlyAmount)}</strong></p>
+              <p>Dia habitual de cobro: <strong>${selectedStudent.paymentPlan.paymentDay}</strong></p>
+              <p>Primer cobro: <strong>${formatDate(selectedStudent.paymentPlan.startDate)}</strong></p>
+            </div>
+            <div class="note">
+              <p style="margin:0 0 8px;"><strong>Seguimiento</strong></p>
+              <p>Ultima asistencia: <strong>${formatDate(selectedStudent.lastAttendance)}</strong></p>
+              <p>Proximo vencimiento: <strong>${formatDate(selectedStudent.paymentStats.nextDue ? selectedStudent.paymentStats.nextDue.dueDate : "")}</strong></p>
+              <p>Notas: <strong>${selectedStudent.notes || "Sin notas"}</strong></p>
+            </div>
+          </div>
+        `;
+
+        const studentPayments = getStudentPayments(selectedStudent.id)
+          .filter((payment) => !monthFilter || monthKey(payment.dueDate) === monthFilter || monthKey(payment.paidDate || payment.dueDate) === monthFilter)
+          .sort((a, b) => b.dueDate.localeCompare(a.dueDate));
+        qs("#paymentHistory").innerHTML = studentPayments.length
+          ? studentPayments
+              .map((payment) => `
+                <div class="entry">
+                  <div class="row">
+                    <strong>${gs(payment.amount)}</strong>
+                    <span class="chip ${isOverdue(payment.dueDate, payment.status) ? "bad" : chipClass(payment.status)}">
+                      ${isOverdue(payment.dueDate, payment.status) ? "vencido" : payment.status}
+                    </span>
+                  </div>
+                  <p>Vence: ${formatDate(payment.dueDate)} | Cobrado: ${formatDate(payment.paidDate)}</p>
+                  <p>${payment.notes || "Sin observaciones"}</p>
+                  <div class="entry-actions">
+                    ${payment.status !== "pagado" ? `<button class="btn btn-success" data-paid="${payment.id}">Marcar cobrado</button>` : ""}
+                    ${payment.status !== "pagado" ? `<button class="btn btn-primary" data-quick-charge="${selectedStudent.id}">Cobro rapido</button>` : ""}
+                    <button class="btn btn-secondary" data-print="${payment.id}">Imprimir recibo</button>
+                    ${payment.status !== "pagado" ? `<button class="btn btn-secondary" data-whatsapp-payment="${payment.id}">WhatsApp</button>` : ""}
+                    <button class="btn btn-alert" data-delete-payment="${payment.id}">Eliminar</button>
+                  </div>
+                </div>
+              `)
+              .join("")
+          : `<div class="note"><p style="margin:0;">Todavia no hay pagos registrados para este alumno.</p></div>`;
+
+        const studentAttendance = getStudentAttendance(selectedStudent.id);
+        qs("#attendanceHistory").innerHTML = studentAttendance.length
+          ? studentAttendance
+              .map((item) => `
+                <div class="entry">
+                  <div class="row">
+                    <strong>${formatDate(item.date)}</strong>
+                    <span class="chip ${chipClass(item.status)}">${item.status}</span>
+                  </div>
+                  <p>${item.notes || "Registro sin observaciones"}</p>
+                </div>
+              `)
+              .join("")
+          : `<div class="note"><p style="margin:0;">Todavia no hay asistencia cargada para este alumno.</p></div>`;
+      }
+
+      qs("#activityList").innerHTML = state.activityLog
+        .slice(0, 8)
+        .map(
+          (item) => `
+            <div class="entry">
+              <div class="row">
+                <span>${item.text}</span>
+                <span class="subtle">${new Date(item.date).toLocaleString("es-PY")}</span>
+              </div>
+            </div>
+          `
+        )
+        .join("");
+    }
+
+    function resetStudentForm() {
+      editingStudentId = null;
+      qs("#studentName").value = "";
+      qs("#studentPhone").value = "";
+      qs("#studentEnrollmentDate").value = todayIso();
+      qs("#studentReference").value = "";
+      qs("#studentStatus").value = "activo";
+      qs("#studentPaymentType").value = "mensual";
+      qs("#studentMonthlyAmount").value = "";
+      qs("#studentFirstDueDate").value = todayIso();
+      qs("#studentInstallments").value = "";
+      qs("#studentNotes").value = "";
+      qs("#installmentsWrap").classList.add("hidden");
+      qs("#saveStudentBtn").textContent = "Guardar alumno";
+      qs("#cancelEditBtn").classList.add("hidden");
+    }
+
+    function createStudent() {
+      const name = qs("#studentName").value.trim();
+      const phone = qs("#studentPhone").value.trim();
+      const enrollmentDate = qs("#studentEnrollmentDate").value;
+      const reference = qs("#studentReference").value.trim();
+      const status = qs("#studentStatus").value;
+      const paymentType = qs("#studentPaymentType").value;
+      const monthlyAmount = parseGsInput(qs("#studentMonthlyAmount").value);
+      const firstDueDate = qs("#studentFirstDueDate").value || todayIso();
+      const paymentDay = new Date(`${firstDueDate}T00:00:00`).getDate();
+      const totalInstallments = Number(qs("#studentInstallments").value || 0);
+      const notes = qs("#studentNotes").value.trim();
+
+      if (!name || !monthlyAmount) {
+        alert("Completa nombre y monto.");
+        return;
+      }
+
+      const student = {
+        id: editingStudentId || crypto.randomUUID(),
+        name,
+        phone,
+        enrollmentDate,
+        reference,
+        status,
+        paymentPlan: {
+          type: paymentType,
+          monthlyAmount,
+          totalInstallments: paymentType === "cuotas" ? totalInstallments : null,
+          paymentDay,
+          startDate: firstDueDate,
+        },
+        notes,
+        createdAt: editingStudentId ? (findStudent(editingStudentId)?.createdAt || new Date().toISOString()) : new Date().toISOString(),
+      };
+
+      if (editingStudentId) {
+        state.students = state.students.map((item) => (item.id === editingStudentId ? student : item));
+        addLog(`Alumno actualizado: ${student.name}`);
+      } else {
+        state.students.unshift(student);
+        state.payments.unshift({
+          id: crypto.randomUUID(),
+          studentId: student.id,
+          amount: monthlyAmount,
+          dueDate: firstDueDate,
+          paidDate: null,
+          status: "pendiente",
+          installmentNumber: paymentType === "cuotas" ? 1 : null,
+          monthRef: monthKey(firstDueDate),
+          notes: "Primer pago generado automaticamente",
+          createdAt: new Date().toISOString(),
+        });
+        addLog(`Alumno registrado: ${student.name}`);
+      }
+
+      selectedStudentId = student.id;
+      resetStudentForm();
+      qs("#studentFormWrap").classList.add("hidden");
+      qs("#toggleStudentForm").textContent = "Nuevo alumno";
+      render();
+    }
+
+    function addPayment() {
+      const studentId = qs("#paymentStudentId").value;
+      const amount = parseGsInput(qs("#paymentAmount").value);
+      const dueDate = qs("#paymentDueDate").value;
+      const status = qs("#paymentStatus").value;
+      const installmentNumber = qs("#paymentInstallment").value ? Number(qs("#paymentInstallment").value) : null;
+      const paidDate = qs("#paymentPaidDate").value || null;
+      const notes = qs("#paymentNotes").value.trim();
+
+      if (!studentId || !amount || !dueDate) {
+        alert("Completa alumno, monto y fecha.");
+        return;
+      }
+
+      state.payments.unshift({
+        id: crypto.randomUUID(),
+        studentId,
+        amount,
+        dueDate,
+        paidDate,
+        status,
+        installmentNumber,
+        monthRef: monthKey(dueDate),
+        notes,
+        createdAt: new Date().toISOString(),
+      });
+
+      const student = state.students.find((item) => item.id === studentId);
+      addLog(`Movimiento de cobro registrado para ${student ? student.name : "alumno"}`);
+
+      qs("#paymentAmount").value = "";
+      qs("#paymentDueDate").value = todayIso();
+      qs("#paymentStatus").value = "pendiente";
+      qs("#paymentInstallment").value = "";
+      qs("#paymentPaidDate").value = "";
+      qs("#paymentNotes").value = "";
+      render();
+    }
+
+    function markPaymentAsPaid(paymentId) {
+      const payment = state.payments.find((item) => item.id === paymentId);
+      if (!payment) return;
+      payment.status = "pagado";
+      payment.paidDate = todayIso();
+      const student = state.students.find((item) => item.id === payment.studentId);
+      addLog(`Cobro marcado como recibido: ${student ? student.name : "alumno"}`);
+      render();
+    }
+
+    function saveAttendance(status) {
+      if (!selectedStudentId) {
+        alert("Selecciona un alumno primero.");
+        return;
+      }
+
+      const date = qs("#attendanceDate").value;
+      const existing = state.attendance.find((item) => item.studentId === selectedStudentId && item.date === date);
+
+      if (existing) {
+        existing.status = status;
+      } else {
+        state.attendance.unshift({
+          id: crypto.randomUUID(),
+          studentId: selectedStudentId,
+          date,
+          status,
+          notes: "",
+          createdAt: new Date().toISOString(),
+        });
+      }
+
+      const student = state.students.find((item) => item.id === selectedStudentId);
+      addLog(`Asistencia registrada para ${student ? student.name : "alumno"}: ${status}`);
+      render();
+    }
+
+    function toggleStudentStatus(studentId) {
+      const student = state.students.find((item) => item.id === studentId);
+      if (!student) return;
+      student.status = student.status === "activo" ? "inactivo" : "activo";
+      addLog(`Estado actualizado para ${student.name}: ${student.status}`);
+      render();
+    }
+
+    qs("#searchInput").addEventListener("input", (event) => {
+      search = event.target.value;
+      render();
+    });
+
+    qs("#toggleStudentForm").addEventListener("click", () => {
+      const wrap = qs("#studentFormWrap");
+      const show = wrap.classList.contains("hidden");
+      wrap.classList.toggle("hidden");
+      qs("#toggleStudentForm").textContent = show ? "Cerrar formulario" : "Nuevo alumno";
+    });
+
+    qs("#cancelStudentBtn").addEventListener("click", () => {
+      resetStudentForm();
+      qs("#studentFormWrap").classList.add("hidden");
+      qs("#toggleStudentForm").textContent = "Nuevo alumno";
+    });
+    qs("#cancelEditBtn").addEventListener("click", () => {
+      resetStudentForm();
+      qs("#studentFormWrap").classList.add("hidden");
+      qs("#toggleStudentForm").textContent = "Nuevo alumno";
+    });
+    qs("#resetAllBtn").addEventListener("click", resetAllData);
+
+    qs("#studentPaymentType").addEventListener("change", (event) => {
+      qs("#installmentsWrap").classList.toggle("hidden", event.target.value !== "cuotas");
+    });
+
+    qs("#saveStudentBtn").addEventListener("click", createStudent);
+    qs("#savePaymentBtn").addEventListener("click", addPayment);
+    qs("#exportCsvBtn").addEventListener("click", exportPaymentsCsv);
+    qs("#copyLinkBtn").addEventListener("click", copyCurrentLink);
+    qs("#paymentMonthFilter").addEventListener("change", render);
+    qs("#markPresentBtn").addEventListener("click", () => saveAttendance("asistio"));
+    qs("#markAbsentBtn").addEventListener("click", () => saveAttendance("falto"));
+    attachGsFormatter("#studentMonthlyAmount");
+    attachGsFormatter("#paymentAmount");
+
+    document.body.addEventListener("click", (event) => {
+      const student = event.target.closest("[data-student]");
+      if (student) {
+        selectedStudentId = student.getAttribute("data-student");
+        render();
+        return;
+      }
+
+      const chargeNext = event.target.closest("[data-charge-next]");
+      if (chargeNext) {
+        chargeNextPayment(chargeNext.getAttribute("data-charge-next"));
+        return;
+      }
+
+      const payment = event.target.closest("[data-paid]");
+      if (payment) {
+        markPaymentAsPaid(payment.getAttribute("data-paid"));
+        return;
+      }
+
+      const print = event.target.closest("[data-print]");
+      if (print) {
+        printReceipt(print.getAttribute("data-print"));
+        return;
+      }
+
+      const whatsappPayment = event.target.closest("[data-whatsapp-payment]");
+      if (whatsappPayment) {
+        const paymentId = whatsappPayment.getAttribute("data-whatsapp-payment");
+        const paymentItem = state.payments.find((item) => item.id === paymentId);
+        if (paymentItem) openWhatsAppReminder(paymentItem.studentId, paymentId);
+        return;
+      }
+
+      const whatsappStudent = event.target.closest("[data-whatsapp-student]");
+      if (whatsappStudent) {
+        openWhatsAppReminder(whatsappStudent.getAttribute("data-whatsapp-student"));
+        return;
+      }
+
+      const toggle = event.target.closest("[data-toggle]");
+      if (toggle) {
+        toggleStudentStatus(toggle.getAttribute("data-toggle"));
+        return;
+      }
+
+      const editStudent = event.target.closest("[data-edit-student]");
+      if (editStudent) {
+        fillStudentForm(editStudent.getAttribute("data-edit-student"));
+        return;
+      }
+
+      const deleteStudentBtn = event.target.closest("[data-delete-student]");
+      if (deleteStudentBtn) {
+        deleteStudent(deleteStudentBtn.getAttribute("data-delete-student"));
+        return;
+      }
+
+      const deletePaymentBtn = event.target.closest("[data-delete-payment]");
+      if (deletePaymentBtn) {
+        deletePayment(deletePaymentBtn.getAttribute("data-delete-payment"));
+        return;
+      }
+
+      const quickChargeBtn = event.target.closest("[data-quick-charge]");
+      if (quickChargeBtn) {
+        quickChargeStudent(quickChargeBtn.getAttribute("data-quick-charge"));
+        return;
+      }
+
+      const createNextPaymentBtn = event.target.closest("[data-create-next-payment]");
+      if (createNextPaymentBtn) {
+        createNextPayment(createNextPaymentBtn.getAttribute("data-create-next-payment"));
+      }
+    });
+
+    qs("#studentEnrollmentDate").value = todayIso();
+    qs("#studentFirstDueDate").value = todayIso();
+    qs("#paymentMonthFilter").value = monthKey(new Date());
+    qs("#paymentDueDate").value = todayIso();
+    updateSharePanel();
+    qs("#attendanceDate").value = todayIso();
+    resetStudentForm();
+    render();
+  </script>
+</body>
+</html>
